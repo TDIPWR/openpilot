@@ -54,6 +54,11 @@ def manager_init() -> None:
   if params.get_bool("AlwaysOnDMLock"):
     params.put_bool("AlwaysOnDM", True, block=True)
 
+  # fork default: pressing the brake fully disengages steering (2 = MadsSteeringModeOnBrake.DISENGAGE).
+  # Set here since compiled-in defaults can't change on a prebuilt branch. Only applies while unset.
+  if params.get("MadsSteeringMode") is None:
+    params.put("MadsSteeringMode", 2, block=True)
+
   # set unset params to their default value
   for k in params.all_keys():
     default_value = params.get_default_value(k)
